@@ -8,6 +8,8 @@
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&color=e94560&width=900&size=22&center=true&lines=Ol%C3%A1,+eu+sou+o+Cl%C3%A1udio;Backend+Engineer+%7C+Java+21+%26+Kotlin+%7C+Spring;APIs+reativas,+WebFlux+e+Arquitetura+Hexagonal;Do+legado+ao+cloud-native,+sem+quebrar+o+neg%C3%B3cio" alt="Typing SVG"/>
 </div> 
 
+[![My 2026 GitHub Wrapped](https://git-wrapped.com/api/github/wrapped-card?username=Claudio712005&theme=0)](https://git-wrapped.com/profiles/Claudio712005)
+
 <div align="center"> 
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/claudiodesenvolvedorjava/)
