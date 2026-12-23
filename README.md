@@ -1,11 +1,11 @@
 <div align="center">   
       
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f3460,50:16213e,100:1a1a2e&height=210&section=header&text=Cl%C3%A1udio%20Ara%C3%BAjo&fontSize=56&fontColor=ffffff&font=JetBrains%20Mono&animation=fadeIn&fontAlignY=36&desc=Backend%20Engineer%20%C2%B7%20Java%20%C2%B7%20Kotlin%20%C2%B7%20Spring%20%C2%B7%20Sistemas%20Distribu%C3%ADdos&descAlignY=58&descSize=18&descColor=e94560" width="100%" />   
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f3460,50:16213e,100:1a1a2e&height=210&section=header&text=Cl%C3%A1udio%20Ara%C3%BAjo&fontSize=56&fontColor=ffffff&font=JetBrains%20Mono&animation=fadeIn&fontAlignY=36&desc=Back-end%20Engineer%20%C2%B7%20DevOps%20%C2%B7%20GitOps%20%C2%B7%20AWS&descAlignY=58&descSize=18&descColor=e94560" width="100%" />   
       
 </div>      
 
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&color=e94560&width=900&size=22&center=true&lines=Ol%C3%A1,+eu+sou+o+Cl%C3%A1udio;Backend+Engineer+%7C+Java+21+%26+Kotlin+%7C+Spring;APIs+reativas,+WebFlux+e+Arquitetura+Hexagonal;Do+legado+ao+cloud-native,+sem+quebrar+o+neg%C3%B3cio" alt="Typing SVG"/>
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&color=e94560&width=900&size=22&center=true&lines=Ol%C3%A1,+eu+sou+o+Cl%C3%A1udio;Back-end+em+Java,+Kotlin+e+Go;Kubernetes,+Helm+e+GitOps+com+ArgoCD;Infraestrutura+AWS+com+Terraform;Do+c%C3%B3digo+ao+cluster" alt="Typing SVG"/>
 </div> 
 
 [![My 2026 GitHub Wrapped](https://git-wrapped.com/api/github/wrapped-card?username=Claudio712005&theme=0)](https://git-wrapped.com/profiles/Claudio712005)
@@ -23,18 +23,55 @@
 
 ## Sobre
 
-Sou **Backend Engineer** em São Paulo, focado em **Java**, **Kotlin** e o ecossistema **Spring**.
+Sou **Back-end Engineer** em São Paulo. Escrevo serviços em **Java**, **Kotlin** e **Go**, e cuido do caminho deles até rodar: imagem, pipeline, **Kubernetes**, **GitOps com ArgoCD** e infraestrutura **AWS em Terraform**.
 
-Gosto de sistema que é "chato" no melhor sentido: previsível, observável e fácil para a próxima pessoa mexer. Já atuei nos dois extremos disso — manutenção de sistema legado de missão crítica (Java 8, JSF, PrimeFaces) e arquiteturas novas, com microsserviços, hexagonal e clean arch. Os dois lados me ensinaram, de formas diferentes, o que significa entregar com qualidade sem travar o negócio.
+Gosto de sistema que é "chato" no melhor sentido: previsível, observável e fácil para a próxima pessoa mexer. Isso vale para o código e para o ambiente onde ele roda.
 
-Atualmente estou na **Avanade** desenvolvendo **APIs reativas para o setor financeiros**, e cursando uma **pós em Arquitetura de Software na FIAP**.
+Atualmente estou na **Avanade**, desenvolvendo **APIs reativas para o setor financeiro**, e cursando uma **pós em Arquitetura de Software na FIAP**.
 
 ```text
 📍 São Paulo, Brasil  ·  🌍 Aberto a remoto (Brasil / Europa)
 💼 Backend Engineer Pleno @ Avanade  ·  setor bancário
 🎓 Pós em Arquitetura de Software (FIAP)  ·  Eng. de Software (Anhanguera)
-🧭 Foco: sistemas distribuídos, programação reativa e arquitetura hexagonal
+🧭 Foco: DevOps, GitOps, AWS e back-end distribuído
 ```
+
+---
+
+## Projetos em destaque
+
+### ServiceTrack: microsserviços na AWS com GitOps
+
+Plataforma para oficinas mecânicas, com serviços em Kotlin, um BFF e autenticação em Lambda. Cada microsserviço tem repositório, banco, pipeline e manifestos próprios.
+
+```mermaid
+flowchart LR
+    A[GitHub Actions] -->|publica imagem| B[Amazon ECR]
+    A -->|abre PR com a nova tag| C[Git: overlay Kustomize]
+    C -->|merge| D[ArgoCD]
+    D -->|sincroniza| E[Amazon EKS]
+    B -.->|imagem| E
+```
+
+- **AWS com Terraform**: VPC, EKS, RDS PostgreSQL, ECR, Lambda, API Gateway com WAF e NLB interno, em ambientes separados de homologação e produção.
+- **GitOps**: o pipeline das aplicações não acessa o cluster. O deploy é um PR, e o ArgoCD aplica com *prune* e *self-heal*.
+- **Back-end**: arquitetura hexagonal, saga orquestrada e eventos no Kafka com outbox e inbox.
+
+| Repositório | Papel |
+|---|---|
+| [service-track-aws-iac](https://github.com/Claudio712005/service-track-aws-iac) | Rede, EKS, ArgoCD, API Gateway e Lambda em Terraform |
+| [service-track-ordens](https://github.com/Claudio712005/service-track-ordens) | Ordens de serviço e orquestração da saga |
+| [service-track-catalogo](https://github.com/Claudio712005/service-track-catalogo) | Catálogo e estoque, com PostgreSQL, MongoDB e Kafka |
+| [service-track-bff](https://github.com/Claudio712005/service-track-bff) | Entrada pública que compõe as respostas dos serviços |
+| [service-track-lambda](https://github.com/Claudio712005/service-track-lambda) | Autenticação e emissão de JWT em Kotlin e Quarkus |
+
+### Outros projetos
+
+| Repositório | O que mostra |
+|---|---|
+| [helm-example](https://github.com/Claudio712005/helm-example) | Chart Helm genérico para várias aplicações, HPA, agente OpenTelemetry injetado pelo Kubernetes, Prometheus, Grafana e Jaeger |
+| [resilience-reactive-example](https://github.com/Claudio712005/resilience-reactive-example) | API reativa com WebFlux e Resilience4j que continua respondendo quando uma dependência falha |
+| [mock-smith](https://github.com/Claudio712005/mock-smith) | Servidor de mocks em Go a partir de contratos OpenAPI, com perfis de caos |
 
 ---
 
@@ -42,22 +79,50 @@ Atualmente estou na **Avanade** desenvolvendo **APIs reativas para o setor finan
 
 **Avanade** — Backend Engineer Pleno · *abr/2026 – atual*
 > APIs REST e BFFs com **Java 21 + Spring WebFlux** e programação reativa (Project Reactor), para consulta de dados financeiros no setor bancário.
+> - Ambientes **GitOps com ArgoCD** e evolução de aplicações integradas ao Mainframe.
 > - Arquitetura **Hexagonal (Ports & Adapters)**, DDD e Clean Architecture.
 > - Resiliência com **Resilience4j** (Circuit Breaker e Retry com backoff exponencial) nas integrações entre microsserviços.
 > - Cache com **Redis reativo** no BFF e nos serviços, usando comandos avançados (**JSON.SET**, **SEARCH**) para reduzir chamadas redundantes e latência.
 > - Ferramenta interna em **Go** para geração automática de mocks HTTP a partir de contratos OpenAPI, desacoplando o desenvolvimento entre times.
-> - Ambientes **GitOps com ArgoCD** e evolução de aplicações integradas ao Mainframe.
 
 **Stefanini Brasil** — Analista Desenvolvedor · *jan/2024 – abr/2026*
 > Setor de energia. Suporte e evolução de sistemas legados de missão crítica, garantindo estabilidade e continuidade do negócio.
-> - Otimizei processos de exportação em sistemas Java legados com **paralelismo e concorrência**, eliminando *timeouts*: relatórios que antes falhavam já a partir de 1 ano de histórico passaram a processar **6+ anos** de dados.
 > - Gestão de ambientes **Red Hat OpenShift** e atuação como referência técnica do time.
+> - Otimizei processos de exportação em sistemas Java legados com **paralelismo e concorrência**, eliminando *timeouts*: relatórios que antes falhavam já a partir de 1 ano de histórico passaram a processar **6+ anos** de dados.
 >
 > *Trajetória de crescimento: Estágio → Júnior (em 10 meses) → Pleno.*
 
 ---
 
 ## Stack
+
+**Cloud & Infraestrutura como código**
+
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
+![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)
+![EKS](https://img.shields.io/badge/EKS-232F3E?style=flat-square)
+![ECR](https://img.shields.io/badge/ECR-232F3E?style=flat-square)
+![RDS](https://img.shields.io/badge/RDS-232F3E?style=flat-square)
+![Lambda](https://img.shields.io/badge/Lambda-232F3E?style=flat-square)
+![API Gateway](https://img.shields.io/badge/API_Gateway-232F3E?style=flat-square)
+![VPC](https://img.shields.io/badge/VPC-232F3E?style=flat-square)
+
+**DevOps & GitOps**
+
+![Kubernetes](https://img.shields.io/badge/Kubernetes-02303A?style=flat-square&logo=kubernetes&logoColor=white)
+![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=flat-square&logo=argo&logoColor=white)
+![Helm](https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white)
+![Kustomize](https://img.shields.io/badge/Kustomize-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![OpenShift](https://img.shields.io/badge/OpenShift-EE0000?style=flat-square&logo=redhatopenshift&logoColor=white)
+
+**Observabilidade**
+
+![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-000000?style=flat-square&logo=opentelemetry&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
+![Jaeger](https://img.shields.io/badge/Jaeger-66CFE3?style=flat-square&logo=jaeger&logoColor=black)
 
 **Linguagens**
 
@@ -103,21 +168,13 @@ Atualmente estou na **Avanade** desenvolvendo **APIs reativas para o setor finan
 ![TDD/BDD](https://img.shields.io/badge/TDD_%26_BDD-25A162?style=flat-square)
 ![Resilience4j](https://img.shields.io/badge/Resilience4j-1a1a2e?style=flat-square)
 
-**DevOps & Cloud**
-
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-02303A?style=flat-square&logo=kubernetes&logoColor=white)
-![OpenShift](https://img.shields.io/badge/OpenShift-EE0000?style=flat-square&logo=redhatopenshift&logoColor=white)
-![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=flat-square&logo=argo&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
-
 ---
 
 ## Como eu trabalho
 
 Não tenho um manifesto bonito na parede, mas tenho algumas convicções que aparecem no código:
 
+- **Deploy é um commit.** Se o cluster não bate com o Git, quem está certo é o Git.
 - **Legibilidade é feature.** Código esperto que ninguém entende em seis meses é dívida, não talento.
 - **Teste é contrato, não burocracia.** Se não está testado, está só na esperança — JUnit, Mockito, MockK e companhia entram cedo, não no fim.
 - **Resiliência é decisão de design, não remendo.** Circuit breaker, retry e timeout pensados antes da falha, não depois do incidente.
@@ -161,7 +218,7 @@ Não tenho um manifesto bonito na parede, mas tenho algumas convicções que apa
 
 <div align="center">
 
-### Aberto a conversas sobre back-end, arquitetura e cultura de engenharia.
+### Aberto a conversas sobre DevOps, cloud, back-end e arquitetura.
 
 **Buscando desafios em FinTech, Banking ou produtos que valorizem arquitetura sólida e impacto real.**
 
